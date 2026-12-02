@@ -15,7 +15,8 @@ Teams that expose gRPC services to browsers and partners need REST routes that f
 Add the library to your .NET project:
 
 ```bash
-dotnet add package Trysac.GrpcJsonTranscoding
+git clone https://github.com/Trysac/u934-grpc-json-transcoding.git
+dotnet add <your-project>.csproj reference u934-grpc-json-transcoding/src/Library.csproj
 ```
 
 ## Usage
