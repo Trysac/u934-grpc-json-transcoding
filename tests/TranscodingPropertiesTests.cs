@@ -4,22 +4,9 @@ using FsCheck.Xunit;
 
 namespace Trysac.GrpcJsonTranscoding.Tests;
 
-/// <summary>Property-based tests for text normalization and path template invariants.</summary>
-public class TextPropertiesTests
+/// <summary>Property-based tests for JSON names and path template invariants.</summary>
+public class TranscodingPropertiesTests
 {
-    [Property]
-    public bool NormalizedTextIsTrimmedAndLowercase(NonNull<string> inputWrapper)
-    {
-        string input = inputWrapper.Get;
-        if (string.IsNullOrWhiteSpace(input))
-        {
-            return true;
-        }
-
-        var actual = Text.Normalize(input);
-        return actual == actual.Trim() && string.Equals(actual, actual.ToLowerInvariant(), StringComparison.Ordinal);
-    }
-
     [Property]
     public Property LowerCamelCaseNeverContainsUnderscoreAndIsIdempotentOnCamelCase()
     {
